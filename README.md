@@ -1,5 +1,6 @@
 # vue_contact_app
 
+
 This template should help get you started developing with Vue 3 in Vite.
 
 ## Recommended IDE Setup
@@ -36,3 +37,6 @@ npm run dev
 ```sh
 npm run build
 ```
+
+Proyecto de portafolio personal hecho con Vue.js y Bootstrap.
+
