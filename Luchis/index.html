@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Me quieres❤️?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffdde1,#ffc3a0);
+    background-size:400% 400%;
+    animation:fondo 10s ease infinite;
+}
+
+@keyframes fondo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.contenedor{
+    text-align:center;
+    z-index:10;
+}
+
+h1{
+    color:white;
+    font-size:3rem;
+    margin-bottom:40px;
+    text-shadow:2px 2px 10px rgba(0,0,0,.3);
+}
+
+button{
+    border:none;
+    padding:15px 30px;
+    margin:15px;
+    font-size:20px;
+    border-radius:50px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#siBtn{
+    background:#4CAF50;
+    color:white;
+}
+
+#siBtn:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+
+#mensaje{
+    display:none;
+    margin-top:30px;
+    font-size:2rem;
+    color:white;
+    animation:aparece 1s ease;
+}
+
+@keyframes aparece{
+    from{
+        opacity:0;
+        transform:scale(0);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* Corazones */
+
+.corazon{
+    position:absolute;
+    color:white;
+    font-size:25px;
+    animation:flotar linear infinite;
+    opacity:.8;
+}
+
+@keyframes flotar{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>¿Me quieres? ❤️</h1>
+
+    <button id="siBtn">Sí 💖</button>
+    <button id="noBtn">No 😜</button>
+
+    <div id="mensaje">
+        💕 Sabía que dirías que sí 💕
+        <br>
+        ✨ Te quiero mushooo
+        De aqui brincos de medusa ✨
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+function moverBoton(){
+    const ancho = window.innerWidth - 150;
+    const alto = window.innerHeight - 100;
+
+    noBtn.style.left = Math.random() * ancho + "px";
+    noBtn.style.top = Math.random() * alto + "px";
+}
+
+noBtn.addEventListener("mouseover", moverBoton);
+
+document.getElementById("siBtn").addEventListener("click", () =>{
+    document.getElementById("mensaje").style.display = "block";
+});
+
+for(let i=0;i<30;i++){
+    const corazon = document.createElement("div");
+    corazon.innerHTML = "❤️";
+    corazon.classList.add("corazon");
+
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.animationDuration = (Math.random()*5+5)+"s";
+    corazon.style.fontSize = (Math.random()*20+15)+"px";
+
+    document.body.appendChild(corazon);
+}
+</script>
+
+</body>
+</html>
